@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build"
+  publish = "dist/fuelfit/browser"
+
+# SPA fallback: opening or refreshing /day/2026-12-24 serves the app with status 200.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
