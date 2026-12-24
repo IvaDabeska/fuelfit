@@ -1,0 +1,56 @@
+<div class="heading">
+  <h1 #heading tabindex="-1">
+    @if (isToday()) {
+      Today,
+    }
+    {{ calendarDate() | date: 'EEEE d MMMM' }}
+  </h1>
+  <nav aria-label="Choose a day">
+    <a [routerLink]="['/day', previousDay()]">Previous<span class="visually-hidden"> day</span></a>
+    <label class="visually-hidden" for="go-to-day">Go to day</label>
+    <input #picker id="go-to-day" type="date" [value]="date()" (change)="goTo(picker.value)" />
+    <a [routerLink]="['/day', nextDay()]">Next<span class="visually-hidden"> day</span></a>
+  </nav>
+</div>
+
+<div class="layout">
+  <app-macro-summary [totals]="totals()" [targets]="settings()" />
+
+  <div class="diary">
+    <app-add-food class="panel" (added)="add($event)" />
+
+    <div role="status">
+      @if (undoable(); as entry) {
+        <p class="panel undo">
+          Deleted {{ entry.name }}.
+          <button #undoButton type="button" class="quiet" (click)="undo(entry)">Undo</button>
+        </p>
+      }
+    </div>
+
+    @for (group of meals(); track group.meal) {
+      <section class="panel" [attr.aria-labelledby]="'meal-' + group.meal">
+        <div class="meal">
+          <h2 [id]="'meal-' + group.meal">{{ group.meal | titlecase }}</h2>
+          <p>{{ group.kcal | number: '1.0-0' }} kcal</p>
+        </div>
+        <ul>
+          @for (entry of group.entries; track entry.id) {
+            <li>
+              <app-entry-row
+                [entry]="entry"
+                (edited)="diary.edit(entry.id, $event)"
+                (removed)="remove(entry)"
+              />
+            </li>
+          }
+        </ul>
+      </section>
+    } @empty {
+      <app-status-message
+        kind="empty"
+        message="Nothing logged for this day yet. Search for a food above to add the first one."
+      />
+    }
+  </div>
+</div>

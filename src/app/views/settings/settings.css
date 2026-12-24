@@ -1,0 +1,13 @@
+h1 {
+  margin-bottom: 1.25rem;
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+  max-width: 28rem;
+}
+
+.actions {
+  align-items: center;
+}

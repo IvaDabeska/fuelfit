@@ -1,0 +1,79 @@
+h1:focus {
+  outline: none;
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+nav a {
+  padding: 0.6rem 0;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+nav input {
+  width: auto;
+  min-width: 0;
+}
+
+.layout,
+.diary {
+  display: grid;
+  gap: 1rem;
+}
+
+.diary {
+  min-width: 0;
+}
+
+.meal {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 0.4rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+.meal p {
+  font-variant-numeric: tabular-nums;
+}
+
+li + li {
+  border-top: 1px solid var(--line);
+}
+
+.undo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0.25rem;
+}
+
+[role='status']:empty {
+  display: none;
+}
+
+@media (min-width: 56rem) {
+  .layout {
+    grid-template-columns: 1fr 19rem;
+    align-items: start;
+  }
+
+  app-macro-summary {
+    position: sticky;
+    top: 1rem;
+    order: 1;
+  }
+}

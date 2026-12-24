@@ -1,0 +1,49 @@
+<h1>Settings</h1>
+
+<form class="panel" [formGroup]="form" (ngSubmit)="save()" (input)="saved.set(false)" novalidate>
+  <h2>Daily targets</h2>
+  <p class="hint">Both are optional. Leave a field empty to log food without a target.</p>
+
+  <div>
+    <label for="kcal-target">Energy (kcal)</label>
+    <input
+      id="kcal-target"
+      type="number"
+      inputmode="numeric"
+      formControlName="kcalTarget"
+      [attr.aria-invalid]="showError(form.controls.kcalTarget)"
+      aria-describedby="kcal-target-error"
+    />
+    <p class="field-error" id="kcal-target-error" aria-live="polite">
+      @if (showError(form.controls.kcalTarget)) {
+        Enter a target from 1200 to 6000 kcal.
+      }
+    </p>
+  </div>
+
+  <div>
+    <label for="protein-target">Protein (g)</label>
+    <input
+      id="protein-target"
+      type="number"
+      inputmode="numeric"
+      formControlName="proteinTarget"
+      [attr.aria-invalid]="showError(form.controls.proteinTarget)"
+      aria-describedby="protein-target-error"
+    />
+    <p class="field-error" id="protein-target-error" aria-live="polite">
+      @if (showError(form.controls.proteinTarget)) {
+        Enter a target from 20 to 400 g.
+      }
+    </p>
+  </div>
+
+  <div class="actions">
+    <button type="submit" class="primary">Save targets</button>
+    <p role="status">
+      @if (saved()) {
+        Targets saved.
+      }
+    </p>
+  </div>
+</form>
