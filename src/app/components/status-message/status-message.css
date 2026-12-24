@@ -1,0 +1,29 @@
+div {
+  padding: 1rem;
+  border: 1px dashed var(--field-line);
+  border-radius: 8px;
+}
+
+.error {
+  border: 1px solid var(--danger);
+}
+
+.loading p {
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+button {
+  margin-top: 0.75rem;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loading p {
+    animation: none;
+  }
+}

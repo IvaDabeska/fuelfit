@@ -1,0 +1,56 @@
+<form role="search" (submit)="$event.preventDefault(); submit()">
+  <label for="food-query">Search for a food</label>
+  <div class="row">
+    <input
+      #box
+      id="food-query"
+      type="search"
+      autocomplete="off"
+      enterkeyhint="search"
+      [formControl]="query"
+    />
+    <button type="submit" class="primary">Search</button>
+  </div>
+</form>
+
+@let current = state();
+@switch (current.kind) {
+  @case ('loading') {
+    <app-status-message kind="loading" [message]="'Searching for “' + current.query + '”…'" />
+  }
+  @case ('error') {
+    <app-status-message kind="error" [message]="current.message" (retry)="search(current.query)" />
+  }
+  @case ('results') {
+    @if (current.products.length === 0) {
+      <app-status-message
+        kind="empty"
+        [message]="
+          'No foods found for “' + current.query + '”. Try a shorter name, or enter it by hand.'
+        "
+      />
+    } @else {
+      <p class="visually-hidden" role="status">{{ current.products.length }} foods found</p>
+      <ul aria-label="Search results">
+        @for (product of current.products; track $index) {
+          <li>
+            <button type="button" (click)="picked.emit(product)">
+              <span class="name">{{ product.name }}</span>
+              <span class="hint">
+                @if (product.brand) {
+                  {{ product.brand }},
+                }
+                @if (isComplete(product.per100g)) {
+                  {{ product.per100g.kcal | number: '1.0-0' }} kcal and
+                  {{ product.per100g.protein | number: '1.0-1' }} g protein per 100&nbsp;g
+                } @else {
+                  some nutrition values missing
+                }
+              </span>
+            </button>
+          </li>
+        }
+      </ul>
+    }
+  }
+}

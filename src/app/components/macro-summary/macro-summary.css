@@ -1,0 +1,94 @@
+:host {
+  display: block;
+  padding: 0.75rem 1rem 1rem;
+  border: 2px solid var(--ink);
+  background: var(--panel);
+}
+
+h2 {
+  padding-bottom: 0.25rem;
+  border-bottom: 10px solid var(--ink);
+  font-size: 1.5rem;
+  font-weight: 850;
+}
+
+.energy {
+  padding: 0.5rem 0 0.75rem;
+  border-bottom: 5px solid var(--ink);
+}
+
+.big {
+  font-weight: 700;
+}
+
+.big strong {
+  font-size: 2.75rem;
+  font-weight: 850;
+  line-height: 1.1;
+}
+
+dl {
+  margin: 0;
+}
+
+dl > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--ink);
+}
+
+dt {
+  font-weight: 700;
+}
+
+dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+dl .bar {
+  grid-column: 1 / -1;
+}
+
+.bar {
+  display: flex;
+  height: 0.6rem;
+  margin: 0.35rem 0;
+  background: #dbe2de;
+}
+
+.bar span {
+  height: 100%;
+}
+
+.fill {
+  background: var(--action);
+}
+
+.key {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.5rem;
+}
+
+.protein {
+  background: var(--protein);
+}
+
+.carbs {
+  background: var(--carbs);
+}
+
+.fat {
+  background: var(--fat);
+}
+
+.split {
+  padding-top: 0.75rem;
+}
+
+h3 {
+  font-size: 0.95rem;
+}

@@ -1,0 +1,52 @@
+:host {
+  display: grid;
+  gap: 0.75rem;
+}
+
+:host([hidden]) {
+  display: none;
+}
+
+.row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.row input {
+  min-width: 0;
+}
+
+ul {
+  max-height: 22rem;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+li + li {
+  border-top: 1px solid var(--line);
+}
+
+li button {
+  display: grid;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  text-align: left;
+}
+
+li button:hover {
+  background: var(--page);
+}
+
+li button:focus-visible {
+  outline-offset: -3px;
+}
+
+.hint {
+  font-weight: 400;
+}
+
+.name {
+  overflow-wrap: anywhere;
+}
