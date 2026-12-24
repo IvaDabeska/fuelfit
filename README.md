@@ -2,7 +2,7 @@
 
 A food diary that suggests a workout to fit your day. Frontend Development project by Iva Dabeska (6326).
 
-**Live site:** not deployed yet
+**Live site:** https://fuelfit-iva.netlify.app
 
 ## Status
 
