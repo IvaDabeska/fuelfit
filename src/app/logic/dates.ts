@@ -27,3 +27,8 @@ export function addDays(iso: string, days: number): string {
   date.setDate(date.getDate() + days);
   return toIso(date);
 }
+
+/** Whole calendar days from one day to another. Rounded because a clock change makes a 23 or 25 hour day. */
+export function daysBetween(from: string, to: string): number {
+  return Math.round((parseIso(to).getTime() - parseIso(from).getTime()) / 86_400_000);
+}

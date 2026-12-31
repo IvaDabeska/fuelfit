@@ -1,4 +1,4 @@
-import { addDays, isIsoDate, toIso } from './dates';
+import { addDays, daysBetween, isIsoDate, toIso } from './dates';
 
 describe('dates', () => {
   it('uses the local day just after midnight', () => {
@@ -10,6 +10,13 @@ describe('dates', () => {
     expect(addDays('2028-03-01', -1)).toBe('2028-02-29');
     expect(addDays('2026-10-25', 1)).toBe('2026-10-26');
     expect(addDays('2026-03-29', 1)).toBe('2026-03-30');
+  });
+
+  it('counts days across a year end and both clock changes', () => {
+    expect(daysBetween('2026-12-30', '2027-01-02')).toBe(3);
+    expect(daysBetween('2026-03-28', '2026-03-30')).toBe(2);
+    expect(daysBetween('2026-10-24', '2026-10-26')).toBe(2);
+    expect(daysBetween('2026-12-31', '2026-12-30')).toBe(-1);
   });
 
   it('rejects text and days that do not exist', () => {
