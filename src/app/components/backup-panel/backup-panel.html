@@ -1,0 +1,49 @@
+<h2>Your data</h2>
+<p>
+  Everything is stored only in this browser. Clearing the browser's data deletes it, so export a
+  copy now and then.
+</p>
+
+<button type="button" (click)="exportFile()">Export to a file</button>
+
+<div>
+  <label for="import-file">Import a FuelFit file</label>
+  <input
+    #file
+    id="import-file"
+    type="file"
+    accept=".json,application/json"
+    (change)="choose(file)"
+  />
+</div>
+
+@let current = state();
+@switch (current.kind) {
+  @case ('reading') {
+    <app-status-message kind="loading" message="Reading the file…" />
+  }
+  @case ('refused') {
+    <p class="notice" role="alert">{{ current.problem }} Your data has not changed.</p>
+  }
+  @case ('confirm') {
+    <div class="confirm" role="alert">
+      <p>
+        <strong>{{ current.fileName }}</strong> contains food entries:
+        {{ current.data.entries.length }}, workouts: {{ current.data.workouts.length }}. Importing
+        it replaces everything in this browser, including settings (now food entries:
+        {{ storage.data().entries.length }}, workouts: {{ storage.data().workouts.length }}).
+      </p>
+      <div class="actions">
+        <button type="button" class="primary" (click)="replace(current.data)">
+          Replace my data
+        </button>
+        <button type="button" (click)="state.set({ kind: 'idle' })">Cancel</button>
+      </div>
+    </div>
+  }
+  @case ('imported') {
+    @if (!storage.problem()) {
+      <p role="status">Your data has been imported.</p>
+    }
+  }
+}
