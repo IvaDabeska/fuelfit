@@ -43,3 +43,23 @@ Claude wrote the generator and its tests at Iva's request, from the approach in 
 
 - Each exercise counts for one main muscle group, so a bench press does not mark the arms as trained.
 - A long workout covers all six groups, so on the next two days everything counts as recently trained.
+
+## 31 December 2026: workout pages, history and backup (written by Claude)
+
+Claude wrote this part at Iva's request.
+
+**Decisions**
+
+- An exercise with an empty equipment list is left out. It was tempting to read it as bodyweight, but the real wger data has a hip adduction machine with an empty list. Bodyweight exercises have their own code (7).
+- The muscle group comes from the main muscle, not from wger's category. wger lists the kettlebell swing under "Abs", but its main muscles are the hamstrings and glutes.
+- Held exercises such as planks are left out, because the generator plans reps.
+- The exercise list has several large pages, so the cleaned list is kept in the browser for 30 days. An old copy is used when wger is down.
+- Saved data is now version 2. Version 1 diaries are upgraded when they load, and a test covers this.
+- An import is accepted whole or not at all, and replaces the data only after a confirmation. Merging was rejected, because it is unclear which copy should win.
+- Calories and protein have separate charts. One chart with two axes would suggest a relation that is not in the data.
+- Days without food are shown as empty, not as 0 kcal.
+- Only exercises with at least one ticked set count as trained for the next suggestion.
+
+**Not checked yet**
+
+- The complete wger list in the running app. Two real exercises were checked, and the tests use shortened copies of that format. Look for odd exercises in the suggestions.
