@@ -9,7 +9,8 @@ A food diary that suggests a workout to fit your day. Frontend Development proje
 | Part | State |
 | --- | --- |
 | Food search, custom foods, diary by day, totals and targets | Done |
-| Exercises, workout generator, workout session | Not started |
+| Workout generator rules and tests (`logic/build-workout.ts`) | Done, not connected to a page yet |
+| Exercise data, suggestion page, workout session | Not started |
 | History chart, export and import | Not started |
 
 ## Run it
@@ -30,7 +31,7 @@ npm run build
 | Folder in `src/app` | Holds |
 | --- | --- |
 | `models` | Types shared by the whole app |
-| `logic` | Pure functions with no Angular: nutrition, dates, cleaning food data, checking saved data |
+| `logic` | Pure functions with no Angular: nutrition, dates, cleaning food data, checking saved data, the workout generator |
 | `services` | `StorageService` (the only code that uses localStorage), `DiaryService`, `SettingsService`, `FoodService` |
 | `components` | Reusable parts: search, food form, entry row, totals, status message |
 | `views` | One folder per page |
@@ -44,4 +45,4 @@ State is held in signals. All saved data is one signal in `StorageService`, and 
 
 ## AI tools used
 
-- **Claude (Anthropic)** reviewed the proposal against the course guidelines, then wrote the Day 1 code, styling, tests, configuration and the first versions of this README and the DEVLOG. Its commits have Claude as the author.
+- **Claude (Anthropic)** reviewed the proposal against the course guidelines, then wrote the Day 1 code, styling, tests, configuration and the first versions of this README and the DEVLOG. It also wrote the workout generator and its tests. Its commits have Claude as the author.

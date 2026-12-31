@@ -22,4 +22,24 @@
 - The live Open Food Facts search works on localhost and on the deployed site, which was still open in the entry above. A search for "yoghurt" returned 20 foods.
 - Opening `/day/2026-12-24` directly on the live site does not give a 404.
 
+## 31 December 2026: workout generator (written by Claude)
 
+Claude wrote the generator and its tests at Iva's request, from the approach in the proposal.
+
+**Decisions**
+
+- Time is estimated from reps (4 seconds each), rest between sets and one minute to change exercise. The loop adds exercises until nothing more fits.
+- Groups trained in the last two days are left out completely. Only giving them fewer points was rejected, because a long workout would still reach them.
+- A low-energy day removes one set per exercise after the exercises are chosen. With fewer sets from the start, the loop would fill the saved time with extra exercises and the workout would not be lighter.
+- Energy is compared with what the target suggests by that hour, not with the whole target. Otherwise every morning would count as low. No target or an empty diary counts as unknown and changes nothing.
+- All points are whole numbers and the seeded variation is below 1, so it only decides between equal exercises.
+
+**What went wrong**
+
+- A test failed because matching the goal could count for more than an extra day of rest: back, trained yesterday, was chosen before core, trained two days ago. A day of rest is now worth more than all goal points together.
+- Each rule was broken on purpose to see if the tests notice. Ignoring workouts dated in the future was not noticed, so that test was added.
+
+**Known limits**
+
+- Each exercise counts for one main muscle group, so a bench press does not mark the arms as trained.
+- A long workout covers all six groups, so on the next two days everything counts as recently trained.
