@@ -8,13 +8,23 @@ describe('StorageService', () => {
   it('saves changes and reads them back', () => {
     TestBed.inject(StorageService).update((data) => ({
       ...data,
-      settings: { kcalTarget: 2300, proteinTarget: 120 },
+      settings: { ...data.settings, kcalTarget: 2300 },
     }));
 
     TestBed.resetTestingModule();
     const reopened = TestBed.inject(StorageService);
     expect(reopened.data().settings.kcalTarget).toBe(2300);
     expect(reopened.problem()).toBeNull();
+  });
+
+  it('keeps a diary saved by the first version of the app', () => {
+    localStorage.setItem(
+      'fuelfit',
+      '{"version":1,"settings":{"kcalTarget":2000,"proteinTarget":null},"entries":[]}',
+    );
+    const storage = TestBed.inject(StorageService);
+    expect(storage.problem()).toBeNull();
+    expect(storage.data()).toMatchObject({ version: 2, settings: { kcalTarget: 2000 } });
   });
 
   it('starts empty but keeps a copy when the saved data is damaged', () => {

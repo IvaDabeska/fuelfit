@@ -26,7 +26,7 @@ const SCHEMES: Record<
   endurance: { sets: 3, reps: 20, compoundRest: 45, singleRest: 30 },
 };
 
-const WEIGHTS: Equipment[] = ['barbell', 'dumbbell', 'kettlebell'];
+const WEIGHTS: Equipment[] = ['barbell', 'dumbbell', 'kettlebell', 'cable machine'];
 
 /** After this many days without training, more rest adds no more points. */
 const MAX_REST_DAYS = 5;

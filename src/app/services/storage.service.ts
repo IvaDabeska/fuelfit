@@ -36,6 +36,23 @@ export class StorageService {
     }
   }
 
+  /** Data that can be downloaded again. Failing to cache it is not worth a warning. */
+  writeCache(key: string, value: unknown): void {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+    } catch {
+      // Storage is full or blocked: the next visit downloads it again.
+    }
+  }
+
+  readCache(key: string): unknown {
+    try {
+      return parseJson(localStorage.getItem(key) ?? '');
+    } catch {
+      return null;
+    }
+  }
+
   private load(): AppData {
     let saved: string | null;
     try {
