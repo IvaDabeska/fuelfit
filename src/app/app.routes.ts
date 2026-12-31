@@ -7,7 +7,12 @@ const validDateGuard: CanActivateFn = (route) =>
   isIsoDate(route.paramMap.get('date') ?? '') || inject(Router).createUrlTree([route.url[0].path]);
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', redirectTo: 'day' },
+  {
+    path: '',
+    pathMatch: 'full',
+    title: 'FuelFit',
+    loadComponent: () => import('./views/home/home').then((m) => m.Home),
+  },
   { path: 'day', pathMatch: 'full', redirectTo: () => `/day/${todayIso()}` },
   {
     path: 'day/:date',
@@ -38,5 +43,5 @@ export const routes: Routes = [
     title: 'Settings | FuelFit',
     loadComponent: () => import('./views/settings/settings').then((m) => m.SettingsView),
   },
-  { path: '**', redirectTo: 'day' },
+  { path: '**', redirectTo: '' },
 ];

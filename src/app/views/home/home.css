@@ -1,0 +1,111 @@
+.lead {
+  margin: 0.4rem 0 1.25rem;
+  font-size: 1.1rem;
+}
+
+.layout,
+.main,
+.side {
+  display: grid;
+  gap: 1rem;
+}
+
+.layout {
+  align-items: start;
+}
+
+.main {
+  min-width: 0;
+}
+
+h2 {
+  margin-bottom: 0.5rem;
+}
+
+.panel p + .button {
+  margin-top: 0.85rem;
+}
+
+ol {
+  margin: 0;
+  padding-left: 1.3rem;
+}
+
+ol li {
+  padding: 0.4rem 0;
+  font-weight: 600;
+}
+
+.done a {
+  color: var(--muted);
+}
+
+.tick {
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 4px;
+  background: var(--lime);
+  font-size: 0.85rem;
+}
+
+.week {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.25rem;
+}
+
+.week a {
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  padding: 0.5rem 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--ink);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.week a:hover {
+  border-color: var(--ink);
+}
+
+.week .today {
+  border: 2px solid var(--ink);
+  font-weight: 750;
+}
+
+.marks {
+  display: flex;
+  gap: 0.25rem;
+  min-height: 0.7rem;
+}
+
+.mark {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+}
+
+.food {
+  border-radius: 50%;
+  background: var(--carbs);
+}
+
+.trained {
+  background: var(--action);
+}
+
+.key {
+  margin: 0.6rem 0;
+}
+
+.key .trained {
+  margin-left: 0.75rem;
+}
+
+@media (min-width: 56rem) {
+  .layout {
+    grid-template-columns: 1fr 19rem;
+  }
+}

@@ -58,6 +58,7 @@ Claude wrote this part at Iva's request.
 - An import is accepted whole or not at all, and replaces the data only after a confirmation. Merging was rejected, because it is unclear which copy should win.
 - Calories and protein have separate charts. One chart with two axes would suggest a relation that is not in the data.
 - Days without food are shown as empty, not as 0 kcal.
+- Iva noticed that the front page only redirected to the diary. It is now a home page with today's totals, the workout, the week, and a guide that disappears when its three steps are done.
 - Only exercises with at least one ticked set count as trained for the next suggestion.
 
 **Not checked yet**

@@ -8,7 +8,7 @@ import { StorageService } from './services/storage.service';
   template: `
     <a class="skip-link" href="#main" (click)="skipToMain($event, main)">Skip to content</a>
     <header>
-      <a class="brand" routerLink="/">FuelFit</a>
+      <a class="brand" routerLink="/">FuelFit<span class="visually-hidden"> home</span></a>
       <nav aria-label="Main">
         <a routerLink="/day" routerLinkActive="active" ariaCurrentWhenActive="page">Diary</a>
         <a routerLink="/workout" routerLinkActive="active" ariaCurrentWhenActive="page">Workout</a>

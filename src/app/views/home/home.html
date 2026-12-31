@@ -1,0 +1,76 @@
+<h1>{{ parseIso(today) | date: 'EEEE d MMMM' }}</h1>
+<p class="lead">Log what you eat, and get a workout that fits your day.</p>
+
+<div class="layout">
+  <div class="main">
+    @if (showGuide()) {
+      <section class="panel" aria-labelledby="guide-heading">
+        <h2 id="guide-heading">How to start</h2>
+        <ol>
+          @for (step of steps(); track step.link) {
+            <li [class.done]="step.done">
+              <a [routerLink]="step.link">{{ step.text }}</a>
+              @if (step.done) {
+                <span class="tick">Done</span>
+              }
+            </li>
+          }
+        </ol>
+      </section>
+    }
+
+    <section class="panel" aria-labelledby="workout-heading">
+      <h2 id="workout-heading">Today's workout</h2>
+      @if (unfinished(); as workout) {
+        <p>You have a workout in progress with {{ workout.exercises.length }} exercises.</p>
+        <a class="button primary" [routerLink]="['/workout', workout.id]">Continue workout</a>
+      } @else if (finishedToday(); as workout) {
+        <p>You finished today's workout. Well done.</p>
+        <a class="button" [routerLink]="['/workout', workout.id]">See what you did</a>
+      } @else {
+        <p>
+          Choose how much time you have. The suggestion looks at what you ate today and what you
+          trained in the last two days.
+        </p>
+        <a class="button primary" routerLink="/workout">Suggest a workout</a>
+      }
+    </section>
+
+    <section class="panel" aria-labelledby="week-heading">
+      <h2 id="week-heading">This week</h2>
+      <ul class="week">
+        @for (day of week(); track day.date) {
+          <li>
+            <a
+              [routerLink]="['/day', day.date]"
+              [class.today]="day.date === today"
+              [attr.aria-current]="day.date === today ? 'date' : null"
+            >
+              <span>{{ parseIso(day.date) | date: 'EEE' }}</span>
+              <span class="marks">
+                @if (day.kcal !== null) {
+                  <span class="mark food"><span class="visually-hidden">food logged</span></span>
+                }
+                @if (day.workouts.length > 0) {
+                  <span class="mark trained"
+                    ><span class="visually-hidden">workout finished</span></span
+                  >
+                }
+              </span>
+            </a>
+          </li>
+        }
+      </ul>
+      <p class="hint key" aria-hidden="true">
+        <span class="mark food"></span> Food logged <span class="mark trained"></span> Workout
+        finished
+      </p>
+      <a routerLink="/history">See the charts</a>
+    </section>
+  </div>
+
+  <div class="side">
+    <app-macro-summary [totals]="totals()" [targets]="settings()" />
+    <a class="button" routerLink="/day">Add food</a>
+  </div>
+</div>

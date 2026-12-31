@@ -8,6 +8,7 @@ A food diary that suggests a workout to fit your day. Frontend Development proje
 
 | Part | State |
 | --- | --- |
+| Home page with today at a glance | Done |
 | Food search, custom foods, diary by day, totals and targets | Done |
 | Exercises from wger, workout suggestion, workout session | Done |
 | Weekly history with charts, export and import | Done |
@@ -45,4 +46,4 @@ State is held in signals. All saved data is one signal in `StorageService`, and 
 
 ## AI tools used
 
-- **Claude (Anthropic)** reviewed the proposal against the course guidelines, then wrote the Day 1 code, styling, tests, configuration and the first versions of this README and the DEVLOG. It also wrote the workout generator, the workout and history pages, and export and import, with their tests. Its commits have Claude as the author.
+- **Claude (Anthropic)** reviewed the proposal against the course guidelines, then wrote the Day 1 code, styling, tests, configuration and the first versions of this README and the DEVLOG. It also wrote the workout generator, the home, workout and history pages, and export and import, with their tests. Its commits have Claude as the author.
