@@ -1,0 +1,54 @@
+@if (workout(); as current) {
+  <h1>{{ parseIso(current.date) | date: 'EEEE d MMMM' }} workout</h1>
+  <div class="progress">
+    <p role="status">
+      {{ current.finished ? 'Finished,' : '' }} {{ progress().done }} of {{ progress().total }} sets
+      done
+    </p>
+    <div class="bar" aria-hidden="true">
+      <span [style.width.%]="(progress().done / progress().total) * 100"></span>
+    </div>
+  </div>
+
+  <ul class="panel">
+    @for (item of current.exercises; track $index) {
+      <li>
+        <app-exercise-item [planned]="item" [details]="detailsById().get(item.exercise.id)">
+          <app-set-tracker
+            [exerciseName]="item.exercise.name"
+            [done]="item.done"
+            [readOnly]="current.finished"
+            (doneChange)="workouts.setDone(current.id, $index, $event)"
+          />
+        </app-exercise-item>
+      </li>
+    }
+  </ul>
+
+  @if (!current.finished) {
+    <p class="hint">Your ticks are saved as you go, so you can close this page and come back.</p>
+  }
+  @if (needsSet() && progress().done === 0) {
+    <p class="field-error" role="alert">Tick at least one set before you finish.</p>
+  }
+
+  <div class="actions">
+    @if (confirmingDelete()) {
+      <p>Delete this workout? This cannot be undone.</p>
+      <button type="button" class="danger" (click)="remove(current)">Yes, delete it</button>
+      <button type="button" (click)="confirmingDelete.set(false)">Keep it</button>
+    } @else {
+      @if (!current.finished) {
+        <button type="button" class="primary" (click)="finish(current)">Finish workout</button>
+      }
+      <button type="button" (click)="confirmingDelete.set(true)">Delete workout</button>
+    }
+  </div>
+} @else {
+  <h1>Workout not found</h1>
+  <app-status-message
+    kind="empty"
+    message="This workout is not in this browser. It may have been deleted, or started on another device."
+  />
+  <p class="back"><a routerLink="/workout">Get a new suggestion</a></p>
+}

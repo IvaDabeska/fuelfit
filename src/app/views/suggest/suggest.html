@@ -1,0 +1,92 @@
+<h1>Today's workout</h1>
+
+@for (workout of workouts.unfinished(); track workout.id) {
+  <p class="panel unfinished">
+    You have an unfinished workout from {{ parseIso(workout.date) | date: 'EEEE d MMMM' }}.
+    <a [routerLink]="['/workout', workout.id]">Continue it</a>
+  </p>
+}
+
+@let state = exercises.state();
+@switch (state.kind) {
+  @case ('loading') {
+    <app-status-message
+      kind="loading"
+      message="Loading exercises. The first time can take a little longer…"
+    />
+  }
+  @case ('error') {
+    <app-status-message
+      kind="error"
+      message="Could not load the exercises from wger. Check your connection, then try again."
+      (retry)="exercises.retry()"
+    />
+  }
+  @case ('ready') {
+    <div class="layout">
+      <form class="panel" (submit)="$event.preventDefault(); suggest(state.exercises)">
+        <fieldset>
+          <legend>Time you have</legend>
+          <div class="options">
+            @for (option of minuteOptions; track option) {
+              <label>
+                <input
+                  type="radio"
+                  name="minutes"
+                  [checked]="minutes() === option"
+                  (change)="minutes.set(option)"
+                />
+                {{ option }} min
+              </label>
+            }
+          </div>
+        </fieldset>
+        <app-training-fields [(goal)]="goal" [(equipment)]="equipment" />
+        <button type="submit" class="primary">Suggest a workout</button>
+      </form>
+
+      <div aria-live="polite">
+        @if (suggestion(); as current) {
+          @if (current.plan.exercises.length === 0) {
+            <app-status-message kind="empty" [message]="current.plan.reasons.join(' ')" />
+          } @else {
+            <section class="panel" aria-labelledby="plan-heading">
+              <h2 id="plan-heading">
+                {{ current.plan.exercises.length }} exercises, about {{ current.plan.minutes }} min
+              </h2>
+              <h3>Why this workout</h3>
+              <ul class="reasons">
+                @for (reason of current.plan.reasons; track reason) {
+                  <li>{{ reason }}</li>
+                }
+              </ul>
+              <ul class="plan">
+                @for (item of current.plan.exercises; track item.exercise.id) {
+                  <li>
+                    <app-exercise-item
+                      [planned]="item"
+                      [details]="detailsById().get(item.exercise.id)"
+                    />
+                  </li>
+                }
+              </ul>
+              <div class="actions">
+                <button type="button" class="primary" (click)="start(current.plan, current.goal)">
+                  Start workout
+                </button>
+                <button type="button" (click)="suggestAnother(state.exercises)">
+                  Suggest another
+                </button>
+              </div>
+            </section>
+          }
+        } @else {
+          <app-status-message
+            kind="empty"
+            message="Choose your time, goal and equipment. The suggestion also looks at what you ate today and trained in the last two days."
+          />
+        }
+      </div>
+    </div>
+  }
+}

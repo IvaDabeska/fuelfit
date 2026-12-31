@@ -1,6 +1,13 @@
 <h1>Settings</h1>
 
-<form class="panel" [formGroup]="form" (ngSubmit)="save()" (input)="saved.set(false)" novalidate>
+<form
+  class="panel"
+  [formGroup]="form"
+  (ngSubmit)="save()"
+  (input)="saved.set(false)"
+  (change)="saved.set(false)"
+  novalidate
+>
   <h2>Daily targets</h2>
   <p class="hint">Both are optional. Leave a field empty to log food without a target.</p>
 
@@ -38,12 +45,17 @@
     </p>
   </div>
 
+  <h2>Training</h2>
+  <app-training-fields [(goal)]="goal" [(equipment)]="equipment" />
+
   <div class="actions">
-    <button type="submit" class="primary">Save targets</button>
+    <button type="submit" class="primary">Save settings</button>
     <p role="status">
       @if (saved()) {
-        Targets saved.
+        Settings saved.
       }
     </p>
   </div>
 </form>
+
+<app-backup-panel class="panel" (imported)="reload()" />

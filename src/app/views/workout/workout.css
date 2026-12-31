@@ -1,0 +1,52 @@
+.progress {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 0.75rem 0;
+  background: var(--page);
+  font-weight: 650;
+}
+
+.bar {
+  height: 0.6rem;
+  margin-top: 0.35rem;
+  background: #cfd9d4;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--action);
+}
+
+.panel {
+  padding-block: 0;
+  margin-bottom: 1rem;
+}
+
+li + li {
+  border-top: 1px solid var(--line);
+}
+
+.actions {
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.actions p {
+  width: 100%;
+}
+
+.danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+
+h1,
+.back {
+  margin-bottom: 1rem;
+}
+
+.back {
+  margin-top: 1rem;
+}

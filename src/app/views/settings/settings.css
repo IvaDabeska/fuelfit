@@ -2,10 +2,15 @@ h1 {
   margin-bottom: 1.25rem;
 }
 
+form,
+app-backup-panel {
+  max-width: 34rem;
+}
+
 form {
   display: grid;
   gap: 1rem;
-  max-width: 28rem;
+  margin-bottom: 1rem;
 }
 
 .actions {

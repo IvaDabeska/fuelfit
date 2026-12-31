@@ -11,6 +11,8 @@ import { StorageService } from './services/storage.service';
       <a class="brand" routerLink="/">FuelFit</a>
       <nav aria-label="Main">
         <a routerLink="/day" routerLinkActive="active" ariaCurrentWhenActive="page">Diary</a>
+        <a routerLink="/workout" routerLinkActive="active" ariaCurrentWhenActive="page">Workout</a>
+        <a routerLink="/history" routerLinkActive="active" ariaCurrentWhenActive="page">History</a>
         <a routerLink="/settings" routerLinkActive="active" ariaCurrentWhenActive="page"
           >Settings</a
         >
@@ -25,8 +27,9 @@ import { StorageService } from './services/storage.service';
     <footer>
       Food data from
       <a href="https://world.openfoodfacts.org">Open Food Facts</a>, available under the
-      <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>. FuelFit
-      does not give medical or nutrition advice.
+      <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>. Exercises
+      from <a href="https://wger.de">wger</a>, credited with each exercise. FuelFit does not give
+      medical or nutrition advice.
     </footer>
   `,
   styleUrl: './app.css',

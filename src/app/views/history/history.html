@@ -1,0 +1,88 @@
+<div class="heading">
+  <h1>
+    {{ parseIso(days()[0].date) | date: 'd MMM' }} to
+    {{ parseIso(days()[6].date) | date: 'd MMM y' }}
+  </h1>
+  <nav aria-label="Choose a week">
+    <a [routerLink]="['/history', previousWeek()]"
+      >Previous<span class="visually-hidden"> week</span></a
+    >
+    <a routerLink="/history">This week</a>
+    <a [routerLink]="['/history', nextWeek()]">Next<span class="visually-hidden"> week</span></a>
+  </nav>
+</div>
+
+@if (!hasFood() && workoutCount() === 0) {
+  <app-status-message
+    kind="empty"
+    message="Nothing was logged this week. Add food in the diary or finish a workout to see it here."
+  />
+} @else {
+  @if (hasFood()) {
+    <div class="charts">
+      <section class="panel">
+        <h2>Calories</h2>
+        <p class="hint">kcal per day{{ targetNote(targets().kcalTarget) }}</p>
+        <app-week-chart
+          label="Calories"
+          unit="kcal"
+          color="--action"
+          [days]="dayNames"
+          [values]="kcal()"
+          [target]="targets().kcalTarget"
+        />
+      </section>
+      <section class="panel">
+        <h2>Protein</h2>
+        <p class="hint">grams per day{{ targetNote(targets().proteinTarget) }}</p>
+        <app-week-chart
+          label="Protein"
+          unit="g"
+          color="--protein"
+          [days]="dayNames"
+          [values]="protein()"
+          [target]="targets().proteinTarget"
+        />
+      </section>
+    </div>
+  }
+
+  <section class="panel">
+    <h2>{{ workoutCount() }} {{ workoutCount() === 1 ? 'workout' : 'workouts' }} completed</h2>
+    <table>
+      <caption class="visually-hidden">
+        Calories, protein and workouts per day
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Day</th>
+          <th scope="col" class="number">kcal</th>
+          <th scope="col" class="number">Protein</th>
+          <th scope="col">Workout</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (day of days(); track day.date) {
+          <tr>
+            <th scope="row">
+              <a [routerLink]="['/day', day.date]">{{ parseIso(day.date) | date: 'EEE d MMM' }}</a>
+            </th>
+            @if (day.kcal !== null) {
+              <td class="number">{{ day.kcal | number: '1.0-0' }}</td>
+              <td class="number">{{ day.protein | number: '1.0-0' }} g</td>
+            } @else {
+              <td class="hint empty" colspan="2">No food logged</td>
+            }
+            <td>
+              @for (workout of day.workouts; track workout.id) {
+                <a class="workout" [routerLink]="['/workout', workout.id]">
+                  {{ workout.exercises.length }} exercises
+                </a>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </section>
+}

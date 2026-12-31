@@ -1,0 +1,36 @@
+h1,
+.unfinished {
+  margin-bottom: 1.25rem;
+}
+
+.layout,
+form {
+  display: grid;
+  gap: 1rem;
+}
+
+h3 {
+  margin-top: 0.75rem;
+  font-size: 1rem;
+}
+
+.reasons {
+  padding: 0.25rem 0 0.75rem 1.1rem;
+  list-style: disc;
+}
+
+.plan {
+  margin-bottom: 1rem;
+  border-block: 2px solid var(--ink);
+}
+
+.plan li + li {
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 56rem) {
+  .layout {
+    grid-template-columns: 21rem 1fr;
+    align-items: start;
+  }
+}

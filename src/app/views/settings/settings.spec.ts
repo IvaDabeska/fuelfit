@@ -19,10 +19,12 @@ describe('Settings page', () => {
 
   it('saves a valid target and leaves the empty one unset', async () => {
     const page = await saveKcal('2200');
-    expect(page.textContent).toContain('Targets saved');
+    expect(page.textContent).toContain('Settings saved');
     expect(TestBed.inject(SettingsService).settings()).toEqual({
       kcalTarget: 2200,
       proteinTarget: null,
+      goal: 'muscle',
+      equipment: [],
     });
   });
 
